@@ -1,33 +1,40 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
-public class gamecontroller : MonoBehaviour {
+using UnityEngine.SceneManagement;
+public class gamecontroller : MonoBehaviour
+{
 
     public static gamecontroller instance;
     public GameObject gameOverText;
-    public bool  gameOver = false;
+    public bool gameOver = false;
+
+    public float scrollspeed = -1.5f;
 
     // Start is called before the first frame update
-    void awake()
+    void Awake()
     {
         if (instance == null)
+        {
             instance = this;
+        }
+
         else if (instance != this)
         {
-
+            Destroy(gameObject);
         }
     }
-    private void OnDestroy()
-    {
-        Destroy (gameObject);
-    }
+   
     // Update is called once per frame
-    void Update() {
-
+    void Update()
+    {
+      if (gameOver == true && Input.GetMouseButtonDown(0))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
     }
 
-    public void BirdDied() 
+    public void BirdDied()
 
     {
         gameOverText.SetActive(true);

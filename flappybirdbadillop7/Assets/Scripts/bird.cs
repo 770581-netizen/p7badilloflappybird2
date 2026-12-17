@@ -18,22 +18,23 @@ public class bird : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-       
-      if (isDead == false)
-       
 
-        if (Input.GetMouseButton(0))
+        if (isDead == false)
         {
-            rb2d.velocity = Vector2.zero;
-            rb2d.AddForce(new Vector2(0, upForce));
+
+            if (Input.GetMouseButton(0))
+            {
+                rb2d.velocity = Vector2.zero;
+                rb2d.AddForce(new Vector2(0, upForce));
                 anim.SetTrigger("Flap");
-         } 
+            }
+        }
     }
      void OnCollisionEnter2D () 
     {
         isDead = true;
         anim.SetTrigger("Die");
-        gamecontroller.instance.BirdDied();
+        gamecontroller.instance.BirdDied ();
     }
 
 } 
